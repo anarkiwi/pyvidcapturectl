@@ -1,4 +1,4 @@
-"""Frame timing and source-ID runs from recordings with a caller-defined edge strip."""
+"""Frame timing and source-ID runs from recordings with a Gray-code or custom edge strips."""
 
 import json
 import subprocess
@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from tqdm import tqdm
 
+from .timecode import read_codes as gray_codes
 from .storage import Stored, captures
 from .v4l2rec import FLAG_ERROR
 
@@ -117,11 +118,11 @@ def _positions(codes, bits, frames):
     return report, positions
 
 
-def scan(path, *, read_codes, strip_px=8, bits=16, frames=None):
+def scan(path, *, read_codes=gray_codes, strip_px=8, bits=16, frames=None):
     """Read full-width bottom strips without converting the frame rate.
 
-    The decoder receives unit-range float32 RGB strips of shape (N, rows, width, 3)
-    and keyword bits. Return an integer ID per strip, negative if unreadable.
+    The default decoder reads Gray code. Decoders receive float32 RGB strips in [0, 1] of shape
+    (N, rows, width, 3) and keyword bits. Return an integer ID per strip, negative if unreadable.
     """
     path = Path(path)
     fields = "width,height,codec_name,avg_frame_rate,pix_fmt,time_base,color_space,color_range"
