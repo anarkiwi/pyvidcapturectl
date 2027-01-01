@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyvidcapturectl"
+version = "0.1.0"
+description = "Multi-source video capture sessions, timelines and replay"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE*"]
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "tqdm>=4.66"]
+classifiers = ["Operating System :: POSIX :: Linux", "Topic :: Multimedia :: Video :: Capture"]
+
+[project.urls]
+Homepage = "https://github.com/anarkiwi/pyvidcapturectl"
+
+
+[project.optional-dependencies]
+atem = ["pyatemctl>=0.1.2,<0.2"]
+avermedia = ["linuxpy>=0.25"]
+v4l2 = ["linuxpy>=0.25"]
+all = ["pyvidcapturectl[atem,avermedia]"]
+dev = ["opencv-python-headless>=4.9", "black>=24", "pylint>=3.2", "pytest>=8", "pytest-cov>=5", "pytest-xdist>=3.6", "pysayme>=0.15", "build"]
+
+[tool.setuptools.packages.find]
+include = ["pyvidcapturectl*"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:pysayme --cov=pyvidcapturectl --cov-branch --cov-report=term-missing --cov-fail-under=86"
+testpaths = ["tests"]
+
+[tool.pysayme]
+roots = ["pyvidcapturectl", "tests"]
+behaviour = true
+strict-roots = true
+strict-reasons = true
+
+[tool.black]
+line-length = 110
+target-version = ["py312"]
+
+[tool.pylint.main]
+jobs = 0
+extension-pkg-allow-list = ["cv2", "dd.cudd"]
+disable = [
+    "duplicate-code",
+    "too-few-public-methods",
+    "too-many-arguments",
+    "too-many-positional-arguments",
+    "too-many-instance-attributes",
+    "too-many-public-methods",
+    "too-many-locals",
+    "import-outside-toplevel",
+    "broad-exception-caught",
+]
+
+[tool.pylint.format]
+max-line-length = 110
