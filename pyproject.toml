@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyvidcapturectl"
-version = "0.1.1"
+version = "0.1.2"
 description = "Multi-source video capture sessions, timelines and replay"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE*"]
 requires-python = ">=3.12"
-dependencies = ["opencv-python-headless>=4.9", "scipy>=1.11", "numpy>=1.26", "tqdm>=4.66"]
+dependencies = ["gateburner>=0.5.0,<0.6","opencv-python-headless>=4.9", "scipy>=1.11", "numpy>=1.26", "tqdm>=4.66"]
 classifiers = ["Operating System :: POSIX :: Linux", "Topic :: Multimedia :: Video :: Capture"]
 
 [project.urls]

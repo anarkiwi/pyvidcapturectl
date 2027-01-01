@@ -33,3 +33,15 @@ print(match.dropped_frames, match.repeated_frames, match.drift_ppm, match.confid
 ```
 
 See [synchronization](docs/synchronization.md) for timecode, clocks, recovery and deduplication.
+
+## Offline analysis
+
+```python
+from pyvidcapturectl import decoded, inspection
+
+video = decoded.features("capture.mkv", workers=4)
+print(inspection.inspect_luma(video.luma))
+print(video.times_ns, video.codes)
+```
+
+See [offline capture analysis](docs/analysis.md) for calibration, caching and loop alignment.

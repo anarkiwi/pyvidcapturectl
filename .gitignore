@@ -12,3 +12,5 @@ htmlcov/
 .claude/
 .agent-tmp/
 .pysayme/
+
+.gateburner/
