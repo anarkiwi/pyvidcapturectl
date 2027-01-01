@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS deps
+FROM python:3.15-slim AS deps
 ENV OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libusb-1.0-0 && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
