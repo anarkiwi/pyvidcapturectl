@@ -2,4 +2,6 @@
 
 from .session import Capture, Session
 
-__all__ = ["Capture", "Session"]
+from .sync import Synchronizer, Alignment
+
+__all__ = ["Capture", "Session", "Synchronizer", "Alignment"]

@@ -21,3 +21,15 @@ See [recording and replay](docs/recording.md) for timing semantics, hardware
 requirements and recovery. V4L2 capture and replay code derived from
 [pyavermedia](https://github.com/anarkiwi/pyavermedia) and
 [Syncsummoner](https://github.com/anarkiwi/syncsummoner).
+
+## Frame synchronization
+
+```python
+from pyvidcapturectl import Synchronizer
+
+sync = Synchronizer(fps=30)
+match = sync.align("stimulus.mkv", "capture.mkv", frames=900)
+print(match.dropped_frames, match.repeated_frames, match.drift_ppm, match.confidence)
+```
+
+See [synchronization](docs/synchronization.md) for timecode, clocks, recovery and deduplication.
